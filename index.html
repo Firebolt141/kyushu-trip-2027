@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kyushu in Sakura Season · March 2027 trip plan</title>
+  <meta name="description" content="A four-day Kyushu itinerary by train and bus: Fukuoka, Dazaifu, Yufuin, Beppu, Aso and Kumamoto in cherry blossom season." />
+  <meta name="theme-color" content="#7a2e3a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="hero-img" data-img="" id="heroImg"></div>
+    <div class="hero-shade"></div>
+    <nav class="topnav">
+      <a href="#glance">Overview</a>
+      <a href="#days">Itinerary</a>
+      <a href="#events">Festivals</a>
+      <a href="#stays">Stays</a>
+      <a href="#food">Food</a>
+      <a href="#getting-around">Transport</a>
+      <a href="#budget">Budget</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+    <div class="hero-text">
+      <p class="eyebrow">Fukuoka · Yufuin · Beppu · Aso · Kumamoto</p>
+      <h1 id="tripTitle">Kyushu in Sakura Season</h1>
+      <p class="hero-dates" id="tripDates"></p>
+      <a class="btn" href="#days">See the plan</a>
+    </div>
+    <div class="petals" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section id="glance" class="section">
+      <div class="wrap">
+        <h2>At a glance</h2>
+        <p class="lead">Three full days in a loop from Fukuoka, all by train and bus. Friday is the city and a shrine town, Saturday is mountain hot springs, Sunday crosses a volcano to a samurai castle and back.</p>
+        <div class="glance-grid" id="glanceGrid"></div>
+        <div class="map-card">
+          <div id="map" role="img" aria-label="Map of the route"></div>
+          <p class="map-note">Route overview. Each place below also has a Google Maps link.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="days" class="section alt">
+      <div class="wrap">
+        <h2>Day by day</h2>
+        <div class="day-tabs" id="dayTabs" role="tablist"></div>
+        <div id="dayPanels"></div>
+        <div class="optional" id="optionalDay"></div>
+      </div>
+    </section>
+
+    <section id="events" class="section">
+      <div class="wrap">
+        <h2>Festivals and cherry blossoms</h2>
+        <p class="lead">Your dates sit right at the start of cherry blossom season. Here's what's on.</p>
+        <div class="card-grid" id="eventGrid"></div>
+      </div>
+    </section>
+
+    <section id="sights" class="section alt">
+      <div class="wrap">
+        <h2>Things to see</h2>
+        <div class="card-grid small" id="sightGrid"></div>
+      </div>
+    </section>
+
+    <section id="stays" class="section">
+      <div class="wrap">
+        <h2>Where to stay</h2>
+        <div id="stayBlocks"></div>
+      </div>
+    </section>
+
+    <section id="food" class="section alt">
+      <div class="wrap">
+        <h2>What to eat</h2>
+        <p class="lead">Kyushu's big dishes, with a specific place for each.</p>
+        <div class="card-grid small" id="foodGrid"></div>
+      </div>
+    </section>
+
+    <section id="getting-around" class="section">
+      <div class="wrap">
+        <h2>Getting around</h2>
+        <div class="table-wrap"><table class="nice" id="transportTable"></table></div>
+        <div class="pass-grid" id="passGrid"></div>
+      </div>
+    </section>
+
+    <section id="budget" class="section alt">
+      <div class="wrap">
+        <h2>Rough budget per person</h2>
+        <p class="lead" id="budgetNote"></p>
+        <div class="table-wrap"><table class="nice" id="budgetTable"></table></div>
+      </div>
+    </section>
+
+    <section id="rain" class="section">
+      <div class="wrap two-col">
+        <div>
+          <h2>If it rains</h2>
+          <ul class="plain" id="rainList"></ul>
+        </div>
+        <div>
+          <h2>Packing and tips</h2>
+          <ul class="ticks" id="packList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist" class="section alt">
+      <div class="wrap">
+        <h2>Booking checklist</h2>
+        <p class="lead">Tick things off as you go. Ticks are saved on this device.</p>
+        <ul class="checklist" id="checkList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <h3>Sources</h3>
+      <p class="muted">Times and prices were checked in December 2026. Re-check timetables in February 2027, when spring schedules are final.</p>
+      <ul class="sources" id="sourceList"></ul>
+      <h3>Photo credits</h3>
+      <p class="muted">Photos load from Wikimedia Commons under free licenses. Each photo links to its page with the full author and license details.</p>
+      <ul class="credits" id="creditList"></ul>
+      <p class="muted small"><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
