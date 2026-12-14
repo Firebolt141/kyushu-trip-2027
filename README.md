@@ -1,6 +1,6 @@
 # Kyushu in Sakura Season · March 2027
 
-A one-page trip plan for four days in Kyushu by train and bus: Fukuoka, Dazaifu, Yufuin, Beppu, Aso and Kumamoto, with an optional Monday in Nagasaki or Yanagawa.
+A one-page trip plan for three days in Kyushu by bus and train: Fukuoka, Takachiho Gorge, Beppu and Yufuin, with an optional Monday for Dazaifu and the Yanagawa canals.
 
 Plain static site: `index.html`, `style.css`, `app.js`, `data.js`. No build step.
 

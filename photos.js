@@ -81,15 +81,6 @@ window.PHOTOS = {
   "author": "Akiyoshi Matsuoka",
   "license": "CC BY-SA 4.0"
  },
- "aso": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg/500px-20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg",
-  "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg/330px-20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg 330w, https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg/500px-20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg/960px-20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg 960w",
-  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg/1280px-20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg",
-  "title": "20140516阿蘇山広域",
-  "author": "Sonata",
-  "license": "CC BY-SA 3.0"
- },
  "kusasenri": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Kusasenrigahama_in_Aso_City_2007_0811_03.jpg/500px-Kusasenrigahama_in_Aso_City_2007_0811_03.jpg",
   "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Kusasenrigahama_in_Aso_City_2007_0811_03.jpg/330px-Kusasenrigahama_in_Aso_City_2007_0811_03.jpg 330w, https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Kusasenrigahama_in_Aso_City_2007_0811_03.jpg/500px-Kusasenrigahama_in_Aso_City_2007_0811_03.jpg 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Kusasenrigahama_in_Aso_City_2007_0811_03.jpg/960px-Kusasenrigahama_in_Aso_City_2007_0811_03.jpg 960w",
@@ -98,24 +89,6 @@ window.PHOTOS = {
   "title": "Kusasenrigahama in Aso City 2007 0811 03",
   "author": "Project Kei",
   "license": "CC BY-SA 4.0"
- },
- "daikanbo": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Mount_Aso_kabuto-iwa_viewpoint.JPG/500px-Mount_Aso_kabuto-iwa_viewpoint.JPG",
-  "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Mount_Aso_kabuto-iwa_viewpoint.JPG/330px-Mount_Aso_kabuto-iwa_viewpoint.JPG 330w, https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Mount_Aso_kabuto-iwa_viewpoint.JPG/500px-Mount_Aso_kabuto-iwa_viewpoint.JPG 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Mount_Aso_kabuto-iwa_viewpoint.JPG/960px-Mount_Aso_kabuto-iwa_viewpoint.JPG 960w",
-  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Mount_Aso_kabuto-iwa_viewpoint.JPG/1280px-Mount_Aso_kabuto-iwa_viewpoint.JPG",
-  "page": "https://commons.wikimedia.org/wiki/File:Mount_Aso_kabuto-iwa_viewpoint.JPG",
-  "title": "Mount Aso kabuto-iwa viewpoint",
-  "author": "Yaseminkurr",
-  "license": "CC BY-SA 4.0"
- },
- "asomuseum": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Aso_Volcano_Museum.jpg/500px-Aso_Volcano_Museum.jpg",
-  "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Aso_Volcano_Museum.jpg/330px-Aso_Volcano_Museum.jpg 330w, https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Aso_Volcano_Museum.jpg/500px-Aso_Volcano_Museum.jpg 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Aso_Volcano_Museum.jpg/960px-Aso_Volcano_Museum.jpg 960w",
-  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Aso_Volcano_Museum.jpg/1280px-Aso_Volcano_Museum.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Aso_Volcano_Museum.jpg",
-  "title": "Aso Volcano Museum",
-  "author": "STA3816",
-  "license": "Public domain"
  },
  "gorge": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Takachiho-kyo%28Gorge%29_-_River_-_%E5%B7%9D.jpg/500px-Takachiho-kyo%28Gorge%29_-_River_-_%E5%B7%9D.jpg",
@@ -179,15 +152,6 @@ window.PHOTOS = {
   "title": "Yanagawa-kawakudari",
   "author": "みんと",
   "license": "Public domain"
- },
- "yanagawa2": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fukuoka_Yanagawa03bs3200.jpg/500px-Fukuoka_Yanagawa03bs3200.jpg",
-  "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fukuoka_Yanagawa03bs3200.jpg/330px-Fukuoka_Yanagawa03bs3200.jpg 330w, https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fukuoka_Yanagawa03bs3200.jpg/500px-Fukuoka_Yanagawa03bs3200.jpg 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fukuoka_Yanagawa03bs3200.jpg/960px-Fukuoka_Yanagawa03bs3200.jpg 960w",
-  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fukuoka_Yanagawa03bs3200.jpg/1280px-Fukuoka_Yanagawa03bs3200.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Fukuoka_Yanagawa03bs3200.jpg",
-  "title": "Fukuoka Yanagawa03bs3200",
-  "author": "663highland",
-  "license": "CC BY 2.5"
  },
  "unagi": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Yanagawa_eel_steamed_in_a_basket.JPG/500px-Yanagawa_eel_steamed_in_a_basket.JPG",
@@ -295,15 +259,6 @@ window.PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E3%83%B6%E6%9E%9D%E9%A4%85%E3%81%A8%E6%8A%B9%E8%8C%B6.JPG",
   "title": "梅ヶ枝餅と抹茶",
   "author": "KCyamazaki",
-  "license": "CC BY-SA 4.0"
- },
- "basashi": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Horsemeat%2CAsahikawa-20160724.jpg/500px-Horsemeat%2CAsahikawa-20160724.jpg",
-  "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Horsemeat%2CAsahikawa-20160724.jpg/330px-Horsemeat%2CAsahikawa-20160724.jpg 330w, https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Horsemeat%2CAsahikawa-20160724.jpg/500px-Horsemeat%2CAsahikawa-20160724.jpg 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Horsemeat%2CAsahikawa-20160724.jpg/960px-Horsemeat%2CAsahikawa-20160724.jpg 960w",
-  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Horsemeat%2CAsahikawa-20160724.jpg/1280px-Horsemeat%2CAsahikawa-20160724.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Horsemeat%2CAsahikawa-20160724.jpg",
-  "title": "Horsemeat,Asahikawa-20160724",
-  "author": "Araisyohei",
   "license": "CC BY-SA 4.0"
  },
  "nanban": {
