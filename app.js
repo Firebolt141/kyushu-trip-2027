@@ -2,6 +2,18 @@
   const T = window.TRIP;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Photos come from photos.js: fixed, small Wikimedia Commons thumbnails (no searching at load time).
+  const P = window.PHOTOS || {};
+  const usedPhotos = new Set();
+  function photo(key, cls, alt, opts = {}) {
+    const p = P[key];
+    if (!p) return `<div class="img ${cls}"></div>`;
+    usedPhotos.add(key);
+    const src = opts.big ? p.big : p.src;
+    const srcset = opts.big ? "" : `srcset="${esc(p.srcset)}" sizes="(max-width: 760px) 92vw, 360px"`;
+    const load = opts.big ? `fetchpriority="high"` : `loading="lazy"`;
+    return `<div class="img ${cls}"><img src="${esc(src)}" ${srcset} ${load} decoding="async" alt="${esc(alt || p.title)}" onerror="this.remove()"><a class="credit" href="${esc(p.page)}" target="_blank" rel="noopener">Photo: ${esc(p.author)} · ${esc(p.license)}</a></div>`;
+  }
   const kindLabel = { travel: "Travel", see: "See", eat: "Eat", stay: "Stay" };
   const placeIndex = {};
   [...T.food, ...T.sights].forEach((p) => (placeIndex[p.id] = p));
@@ -9,7 +21,15 @@
   // ---------- Header ----------
   $("tripTitle").textContent = T.title;
   $("tripDates").textContent = T.dates;
-  $("heroImg").dataset.img = T.heroImage;
+  if (T.eyebrow) document.querySelector(".eyebrow").textContent = T.eyebrow;
+  if (T.glanceLead) $("glanceLead").textContent = T.glanceLead;
+
+  const heroP = P[T.heroImage];
+  if (heroP) {
+    usedPhotos.add(T.heroImage);
+    $("heroImg").innerHTML = `<img src="${esc(heroP.big)}" fetchpriority="high" decoding="async" alt="">`;
+    $("heroImg").insertAdjacentHTML("afterend", `<a class="credit" href="${esc(heroP.page)}" target="_blank" rel="noopener">Photo: ${esc(heroP.author)} · ${esc(heroP.license)}</a>`);
+  }
 
   // Petals
   const petals = document.querySelector(".petals");
@@ -35,21 +55,16 @@
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
-    const pts = [];
-    T.mapStops.forEach((s, i) => {
+    T.mapStops.forEach((s) => {
       const optional = /optional/i.test(s.name);
       const m = L.circleMarker([s.lat, s.lng], {
         radius: 9, color: "#fff", weight: 3, fillColor: optional ? "#8a7b81" : "#c25c74", fillOpacity: 1,
       }).addTo(map);
       m.bindPopup(`<b>${esc(s.name)}</b><br>${esc(s.day)}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name.replace(/\(.*\)/, "") + " Japan")}">Open in Google Maps</a>`);
-      if (!optional) pts.push([s.lat, s.lng]);
     });
-    // Main loop: Fukuoka -> Dazaifu -> Fukuoka -> Yufuin -> Beppu -> Aso -> Kumamoto -> Fukuoka
     const byName = (n) => T.mapStops.find((s) => s.name.startsWith(n));
-    const loop = ["Fukuoka", "Dazaifu", "Fukuoka", "Yufuin", "Beppu", "Aso", "Kumamoto", "Fukuoka"].map((n) => [byName(n).lat, byName(n).lng]);
+    const loop = T.route.map(byName).filter(Boolean).map((s) => [s.lat, s.lng]);
     L.polyline(loop, { color: "#7a2e3a", weight: 3, opacity: 0.7, dashArray: "6 8" }).addTo(map);
-    const nag = byName("Nagasaki"), fuk = byName("Fukuoka");
-    L.polyline([[fuk.lat, fuk.lng], [nag.lat, nag.lng]], { color: "#8a7b81", weight: 2, opacity: 0.6, dashArray: "2 8" }).addTo(map);
     map.fitBounds(L.latLngBounds(T.mapStops.map((s) => [s.lat, s.lng])).pad(0.12));
   }
 
@@ -57,7 +72,6 @@
   const tabs = $("dayTabs");
   const panels = $("dayPanels");
   T.days.forEach((d, i) => {
-    const firstImgPlace = d.items.map((it) => placeIndex[it.place]).find(Boolean);
     tabs.insertAdjacentHTML(
       "beforeend",
       `<button class="day-tab" role="tab" aria-selected="${i === 1}" aria-controls="${d.id}" id="tab-${d.id}">${esc(d.tag)}<small>${esc(d.date.split(",")[0])}</small></button>`
@@ -83,7 +97,7 @@
             <p class="lead">${esc(d.summary)}</p>
             <div class="sleep">Sleep: ${esc(d.sleep)}</div>
           </div>
-          <div class="img day-img" data-img="${esc(firstImgPlace ? firstImgPlace.img : "Fukuoka airport")}"></div>
+          ${photo(d.img, "day-img", d.title)}
         </div>
         <ul class="timeline">${items}</ul>
       </div>`
@@ -94,7 +108,6 @@
     if (!btn) return;
     tabs.querySelectorAll(".day-tab").forEach((b) => b.setAttribute("aria-selected", b === btn));
     panels.querySelectorAll(".day-panel").forEach((p) => p.classList.toggle("active", p.id === btn.getAttribute("aria-controls")));
-    loadImages();
   });
 
   const od = T.optionalDay;
@@ -110,7 +123,7 @@
       o.link ? `<a href="${o.link}" target="_blank" rel="noopener">Check prices</a>` : "",
     ].join("");
     return `<article class="card" ${o.id ? `id="card-${o.id}"` : ""}>
-      <div class="img" data-img="${esc(o.img)}"></div>
+      ${photo(o.img, "", o.name)}
       <div class="content">
         ${o.level ? `<div><span class="level">${esc(o.level)}</span></div>` : ""}
         ${o.meta ? `<div class="meta">${esc(o.meta)}</div>` : ""}
@@ -123,6 +136,7 @@
 
   $("eventGrid").innerHTML = T.events.map((e) => card({ name: e.name, meta: e.when, text: e.text, img: e.img, maps: e.maps })).join("");
   $("sightGrid").innerHTML = T.sights.map((s) => card({ id: s.id, name: s.name, meta: s.area, text: s.text, img: s.img, maps: s.maps })).join("");
+  $("outdoorGrid").innerHTML = (T.outdoors || []).map((s) => card({ name: s.name, meta: s.area, text: s.text, img: s.img, maps: s.maps })).join("");
   $("foodGrid").innerHTML = T.food.map((f) => card({ id: f.id, name: f.name, meta: f.where, text: f.text, img: f.img, maps: f.maps })).join("");
   $("stayBlocks").innerHTML = T.stays
     .map(
@@ -165,97 +179,9 @@
 
   $("sourceList").innerHTML = T.sources.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join("");
 
-  // ---------- Images from Wikimedia Commons (free licenses) ----------
-  const CACHE_KEY = "kyushu-img-cache-v1";
-  const cache = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "{}");
-  const pending = {};
-  const credits = new Map();
-  const stripHtml = (h) => {
-    const d = document.createElement("div");
-    d.innerHTML = h || "";
-    return (d.textContent || "").trim().replace(/\s+/g, " ");
-  };
-
-  async function findImage(query) {
-    if (cache[query] !== undefined) return cache[query];
-    if (pending[query]) return pending[query];
-    const params = new URLSearchParams({
-      action: "query", format: "json", origin: "*",
-      generator: "search", gsrnamespace: "6", gsrlimit: "8",
-      gsrsearch: query + " filetype:bitmap",
-      prop: "imageinfo", iiprop: "url|size|extmetadata|mime", iiurlwidth: "1200",
-    });
-    pending[query] = fetch("https://commons.wikimedia.org/w/api.php?" + params)
-      .then((r) => r.json())
-      .then((data) => {
-        const pages = Object.values((data.query && data.query.pages) || {}).sort((a, b) => a.index - b.index);
-        const good = pages
-          .map((p) => ({ p, ii: p.imageinfo && p.imageinfo[0] }))
-          .filter(({ ii }) => ii && /jpe?g|png|webp/i.test(ii.mime || "") && ii.width >= 600 && ii.width >= ii.height * 0.9);
-        const pick = good[0] || pages.map((p) => ({ p, ii: p.imageinfo && p.imageinfo[0] })).find(({ ii }) => ii && /image\//.test(ii.mime || ""));
-        if (!pick) return null;
-        const m = pick.ii.extmetadata || {};
-        const result = {
-          src: pick.ii.thumburl || pick.ii.url,
-          page: pick.ii.descriptionurl,
-          author: stripHtml(m.Artist && m.Artist.value) || "Unknown author",
-          license: stripHtml(m.LicenseShortName && m.LicenseShortName.value) || "see file page",
-          title: pick.p.title.replace(/^File:/, ""),
-        };
-        cache[query] = result;
-        sessionStorage.setItem(CACHE_KEY, JSON.stringify(cache));
-        return result;
-      })
-      .catch(() => null);
-    return pending[query];
-  }
-
-  function applyImage(el, img) {
-    if (!img) return;
-    const pre = new Image();
-    pre.onload = () => {
-      el.style.backgroundImage = `url("${img.src}")`;
-      el.classList.add("loaded");
-    };
-    pre.src = img.src;
-    const host = el.id === "heroImg" ? el.parentElement : el;
-    if (!host.querySelector(":scope > .credit")) {
-      const a = document.createElement("a");
-      a.className = "credit";
-      a.href = img.page;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = `Photo: ${img.author} · ${img.license}`;
-      host.appendChild(a);
-    }
-    if (!credits.has(img.page)) {
-      credits.set(img.page, img);
-      $("creditList").insertAdjacentHTML(
-        "beforeend",
-        `<li><a href="${esc(img.page)}" target="_blank" rel="noopener">${esc(img.title)}</a> by ${esc(img.author)}, ${esc(img.license)}</li>`
-      );
-    }
-  }
-
-  const io = "IntersectionObserver" in window
-    ? new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            io.unobserve(en.target);
-            const q = en.target.dataset.img;
-            if (q) findImage(q).then((img) => applyImage(en.target, img));
-          }
-        });
-      }, { rootMargin: "300px" })
-    : null;
-
-  function loadImages() {
-    document.querySelectorAll("[data-img]").forEach((el) => {
-      if (el.dataset.observed) return;
-      el.dataset.observed = "1";
-      if (io) io.observe(el);
-      else findImage(el.dataset.img).then((img) => applyImage(el, img));
-    });
-  }
-  loadImages();
+  // ---------- Photo credits ----------
+  $("creditList").innerHTML = [...usedPhotos]
+    .map((k) => P[k])
+    .map((p) => `<li><a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.title)}</a> by ${esc(p.author)}, ${esc(p.license)}</li>`)
+    .join("");
 })();

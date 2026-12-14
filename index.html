@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kyushu in Sakura Season · March 2027 trip plan</title>
-  <meta name="description" content="A four-day Kyushu itinerary by train and bus: Fukuoka, Dazaifu, Yufuin, Beppu, Aso and Kumamoto in cherry blossom season." />
+  <title>Kyushu Outdoors in Sakura Season · March 2027 trip plan</title>
+  <meta name="description" content="A four-day outdoor Kyushu itinerary by train and bus: Yanagawa canal punts, Yufuin, Beppu, Aso grassland and the Takachiho Gorge rowboats, in cherry blossom season." />
   <meta name="theme-color" content="#7a2e3a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,11 +14,12 @@
 </head>
 <body>
   <header class="hero" id="top">
-    <div class="hero-img" data-img="" id="heroImg"></div>
+    <div class="hero-img" id="heroImg"></div>
     <div class="hero-shade"></div>
     <nav class="topnav">
       <a href="#glance">Overview</a>
       <a href="#days">Itinerary</a>
+      <a href="#sights">See and do</a>
       <a href="#events">Festivals</a>
       <a href="#stays">Stays</a>
       <a href="#food">Food</a>
@@ -27,8 +28,8 @@
       <a href="#checklist">Checklist</a>
     </nav>
     <div class="hero-text">
-      <p class="eyebrow">Fukuoka · Yufuin · Beppu · Aso · Kumamoto</p>
-      <h1 id="tripTitle">Kyushu in Sakura Season</h1>
+      <p class="eyebrow"></p>
+      <h1 id="tripTitle"></h1>
       <p class="hero-dates" id="tripDates"></p>
       <a class="btn" href="#days">See the plan</a>
     </div>
@@ -39,7 +40,7 @@
     <section id="glance" class="section">
       <div class="wrap">
         <h2>At a glance</h2>
-        <p class="lead">Three full days in a loop from Fukuoka, all by train and bus. Friday is the city and a shrine town, Saturday is mountain hot springs, Sunday crosses a volcano to a samurai castle and back.</p>
+        <p class="lead" id="glanceLead"></p>
         <div class="glance-grid" id="glanceGrid"></div>
         <div class="map-card">
           <div id="map" role="img" aria-label="Map of the route"></div>
@@ -67,8 +68,11 @@
 
     <section id="sights" class="section alt">
       <div class="wrap">
-        <h2>Things to see</h2>
+        <h2>Outdoors and sights</h2>
         <div class="card-grid small" id="sightGrid"></div>
+        <h3 class="sub">More outdoor ideas</h3>
+        <p class="lead">Not in the plan, but worth knowing if you have spare time or want to swap something out. Access without a car varies, so each one says how.</p>
+        <div class="card-grid small" id="outdoorGrid"></div>
       </div>
     </section>
 
@@ -82,7 +86,7 @@
     <section id="food" class="section alt">
       <div class="wrap">
         <h2>What to eat</h2>
-        <p class="lead">Kyushu's big dishes, with a specific place for each.</p>
+        <p class="lead">Kyushu's big dishes, and where to try them on this route.</p>
         <div class="card-grid small" id="foodGrid"></div>
       </div>
     </section>
@@ -139,6 +143,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="data.js"></script>
+  <script src="photos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

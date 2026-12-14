@@ -14,7 +14,7 @@ Plain static site: `index.html`, `style.css`, `app.js`, `data.js`. No build step
 
 All content lives in `data.js`: days, stays, food, sights, transport, budget and the checklist. Change the text there and push.
 
-Each card's photo is looked up live from Wikimedia Commons using its `img` search words, and the photographer and license are credited on the photo and in the footer. Change the `img` words to get a different picture.
+Photos are free-licensed images from Wikimedia Commons. `photos.js` holds a fixed, small thumbnail link for each one (500 px for cards, 1280 px for the header) plus the photographer and license, which are credited on the photo and in the footer. Each `img` in `data.js` is a key into `photos.js`. Images load lazily as you scroll, and nothing is searched at page load.
 
 ## Preview locally
 
