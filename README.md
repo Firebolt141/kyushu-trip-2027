@@ -16,6 +16,10 @@ All content lives in `data.js`: days, stays, food, sights, transport, budget and
 
 Photos are free-licensed images from Wikimedia Commons. `photos.js` holds a fixed, small thumbnail link for each one (500 px for cards, 1280 px for the header) plus the photographer and license, which are credited on the photo and in the footer. Each `img` in `data.js` is a key into `photos.js`. Images load lazily as you scroll, and nothing is searched at page load.
 
+## Second trip
+
+`miyazaki/` is a separate all-Japanese page (Takachiho and Miyazaki, March 12 to 14, 2027), reached from the tab at the top. Its content is in `miyazaki/data.js`, and its photos are stored in `miyazaki/images/`.
+
 ## Preview locally
 
 ```

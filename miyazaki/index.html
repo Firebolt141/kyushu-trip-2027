@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>高千穂と宮崎 二泊三日の旅</title>
+<meta name="claude:search" content="2027年3月12日から14日の宮崎・高千穂旅行のしおり（日本語）。電車・バス・レンタカーの3プランを切り替えて、日ごとの時刻、費用、略図を見比べられる。高千穂峡の朝、鳥刺しの夕食、温泉、海鮮、宮崎名物、宿の候補、予約日程、チェックリスト付き。桜色と臙脂色の写真の多い旅行ページ。Kyushu, Takachiho and Miyazaki trip itinerary in Japanese.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap">
+<link rel="stylesheet" href="/miyazaki/style.css">
+</head>
+<body>
+<nav class="trip-tabs" aria-label="旅の切り替え">
+  <a href="/">別府の旅<small>3月25日〜28日</small></a>
+  <a href="/miyazaki/" aria-current="page">宮崎の旅<small>3月12日〜14日</small></a>
+</nav>
+<header class="hero" id="top">
+  <div class="hero-img"><img src="/miyazaki/images/manai.jpg" alt="柱状節理の断崖から流れ落ちる高千穂峡の真名井の滝"></div>
+  <div class="hero-shade"></div>
+  <nav class="topnav" aria-label="ページ内の移動">
+    <a href="#plans">交通プラン</a><a href="#days">日程</a><a href="#torisashi">鳥刺し</a><a href="#more">見どころ</a><a href="#onsen">温泉</a><a href="#food">海鮮・名物</a><a href="#stays">宿</a><a href="#booking">予約</a><a href="#budget-sec">予算</a>
+  </nav>
+  <div class="hero-text">
+    <p class="eyebrow">明日香さんの旅のしおり</p>
+    <h1>高千穂と宮崎<br>二泊三日の旅</h1>
+    <p class="hero-dates">2027年3月12日（金）〜14日（日）・大人2名</p>
+    <a class="btn" href="#plans">3つのプランを比べる</a>
+  </div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="section"><div class="wrap">
+  <h2>朝は高千穂峡、夜は鳥刺し</h2>
+  <p class="lead">金曜の夜に高千穂へ入り、土曜の朝いちばん気持ちのよい時間に峡谷へ。夕方には宮崎市へ移り、地元ならではの生の鳥刺しを味わいます。日曜は海辺の青島でのんびり過ごしてから帰ります。</p>
+  <div class="glance-grid">
+    <div class="glance"><div class="label">行き</div><div class="value">3月12日 羽田10:40発</div><div class="note">宮崎12:30着・NH605</div></div>
+    <div class="glance"><div class="label">帰り</div><div class="value">3月14日 宮崎15:40発</div><div class="note">羽田17:15着・NH614</div></div>
+    <div class="glance"><div class="label">1泊目（予約済み）</div><div class="value">ソレスト高千穂ホテル</div><div class="note">朝食付き・チェックアウト11:00</div></div>
+    <div class="glance"><div class="label">2泊目（これから）</div><div class="value">宮崎市・橘通の周辺</div><div class="note">鳥刺しの店から歩いて帰れます</div></div>
+  </div>
+</div></section>
+
+<section class="section alt" id="plans"><div class="wrap">
+  <h2>電車・バス・レンタカーを比べる</h2>
+  <p class="lead">プランを選ぶと、地図、日程、予約、予算がすべて切り替わります。高千穂には鉄道の駅がなく、直行バスも土日だけなので、「電車だけ」「バスだけ」では回れません。それぞれ実際に使える組み合わせにしてあります。</p>
+  <div class="plan-switch" id="planSwitch"></div>
+  <p id="planNote"></p>
+  <p class="small muted" id="planParts"></p>
+  <div class="map-row">
+    <div class="map-card"><div id="map"></div><p class="map-note">位置関係を示した略図です。詳しい道順は各区間の地図リンクからどうぞ。</p></div>
+    <ul class="legs" id="legs"></ul>
+  </div>
+  <h3 class="sub">3プランの比較</h3>
+  <div class="table-wrap"><table class="nice stack" id="compare"></table></div>
+  <p class="small muted">迷ったらバスプランを。土曜は乗り換えなしで移動でき、天岩戸神社にも寄れて、2人とも鳥刺しの夜にお酒を楽しめます。海の絶景をたくさん見たいなら、レンタカーが向いています。</p>
+</div></section>
+
+<section class="section" id="days"><div class="wrap">
+  <h2>日ごとの予定</h2>
+  <p class="lead">朝はどの日もゆっくり。時刻は2026年12月26日に確認した時刻表によるものです。3月13日に JR のダイヤ改正があるため、土曜と日曜の列車は出発前に必ず確かめてください。</p>
+  <div class="mini-switch" id="miniSwitch" role="group" aria-label="交通プラン"></div>
+  <div class="day-tabs" id="dayTabs" role="tablist" aria-label="日付"></div>
+  <div id="dayPanel" role="tabpanel"></div>
+</div></section>
+
+<section class="section alt" id="torisashi"><div class="wrap">
+  <h2>土曜の夜は、生の鳥刺し</h2>
+  <p class="lead">宮崎や鹿児島で親しまれてきた鶏の刺身。甘めの醤油とにんにく、生姜でいただきます。3軒とも宮崎市の中心部にあり、土曜の夜に営業しています。</p>
+  <div class="card-grid" id="toriGrid"></div>
+  <div class="warn">
+    <h3>食べる前に知っておきたいこと</h3>
+    <p>鶏の生食には、カンピロバクターなどによる食中毒の危険があります。宮崎市と宮崎県の案内をまとめると、次のとおりです。</p>
+    <ul>
+      <li>新鮮でも安全とは限りません。表面を炙っても、中の菌は残ることがあります。</li>
+      <li>子ども、高齢の方、体調のすぐれない方、抵抗力の弱い方は生で食べるのを控えてください。</li>
+      <li>主な症状は腹痛、下痢、発熱。まれにギラン・バレー症候群を起こすことがあります。</li>
+      <li>症状が出たら早めに受診し、鶏を生で食べたことを伝えてください。</li>
+      <li>心配なら、中まで火を通した地鶏の炭火焼がおすすめです（目安は中心部75℃で1分以上）。</li>
+    </ul>
+    <p class="small"><a href="https://www.city.miyazaki.miyazaki.jp/health/food_and_health/365841.html">宮崎市の案内を読む</a></p>
+  </div>
+</div></section>
+
+<section class="section" id="more"><div class="wrap">
+  <h2>もっと楽しむ、宮崎の見どころ</h2>
+  <p class="lead">日程に入っているものと、入れ替えられるもの。それぞれ、どの交通プランで行けるかを示しています。</p>
+  <div class="card-grid" id="sightGrid"></div>
+  <h3 class="sub" id="onsen">温泉</h3>
+  <p class="muted">高千穂の「天岩戸の湯」は改修のため2026年12月7日から休業中で、再開時期は未定です。</p>
+  <div class="card-grid" id="onsenGrid"></div>
+  <h3 class="sub" id="food">海鮮と宮崎名物</h3>
+  <div class="card-grid" id="foodGrid"></div>
+</div></section>
+
+<section class="section alt" id="stays"><div class="wrap">
+  <h2>土曜の宿、3つの候補</h2>
+  <p class="lead">3月13日から1泊、大人2名1室の料金です。Booking.com で2026年12月26日に確認したもので、空室と料金は変わります。評価も同サイトの10点満点の点数です。</p>
+  <div class="table-wrap"><table class="nice stack" id="stayTable"></table></div>
+</div></section>
+
+<section class="section" id="booking"><div class="wrap">
+  <h2>予約の日程</h2>
+  <p class="lead">選んだ交通プランに必要なものだけを、早い順に並べています。</p>
+  <ul class="book" id="book"></ul>
+  <h3 class="sub">チェックリスト</h3>
+  <p class="small muted">印はこの端末のブラウザにだけ保存されます。</p>
+  <ul class="checklist" id="checklist"></ul>
+</div></section>
+
+<section class="section alt" id="budget-sec"><div class="wrap">
+  <h2>2人分の予算</h2>
+  <p class="lead">予約済みの飛行機と金曜の宿は含みません。</p>
+  <div class="table-wrap"><table class="nice stack" id="budget"></table></div>
+</div></section>
+
+<section class="section"><div class="wrap two-col">
+  <div><h2>雨の日の代案</h2><ul class="plain" id="rainList"></ul></div>
+  <div><h2>持ち物</h2><ul class="ticks" id="packList"></ul></div>
+</div></section>
+</main>
+
+<footer class="footer"><div class="wrap">
+  <p>時刻、料金、営業時間は2026年12月26日時点の情報です。「目安」と書いた数字は概算です。</p>
+  <h3>出典</h3>
+  <ul class="sources" id="sourceList"></ul>
+  <p class="muted small" id="sourceNote"></p>
+  <h3>写真</h3>
+  <p class="muted small">すべて Wikimedia Commons の写真を縮小・トリミングして使用しています。「イメージ」と表示した写真は、紹介している店や施設のものではありません。</p>
+  <ul class="credits" id="creditList"></ul>
+</div></footer>
+<script src="/miyazaki/photos.js"></script>
+<script src="/miyazaki/data.js"></script>
+<script src="/miyazaki/app.js"></script>
+</body>
+</html>

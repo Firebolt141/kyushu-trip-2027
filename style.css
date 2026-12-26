@@ -183,3 +183,11 @@ ul.ticks li::before { content: ""; position: absolute; left: 4px; top: 15px; wid
 .img .credit { z-index: 2; }
 .hero-img img { z-index: 0; }
 h3.sub { font-size: 1.6rem; color: var(--plum); margin-top: 48px; }
+
+/* Trip tabs at the very top: one page per trip */
+.trip-tabs { display: flex; justify-content: center; gap: 6px; background: #4a1a24; padding: 8px 8px 0; }
+.trip-tabs a { flex: 0 1 340px; min-width: 0; text-align: center; text-decoration: none; color: #f6dbe1; font-weight: 600; font-size: 0.98rem; line-height: 1.35; padding: 9px 14px 11px; border-radius: 12px 12px 0 0; background: rgba(255, 255, 255, 0.1); }
+.trip-tabs a small { display: block; font-weight: 400; font-size: 0.82rem; }
+.trip-tabs a:hover { background: rgba(255, 255, 255, 0.2); }
+.trip-tabs a[aria-current="page"] { background: #fffaf7; color: #7a2e3a; }
+.trip-tabs a:focus-visible { outline: 3px solid #e9a3b2; outline-offset: -3px; }
